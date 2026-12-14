@@ -8,9 +8,9 @@ A searchable website of the **7,312 organisations** in the EU Transparency Regis
 Built with Datasette and deployed on Render.
 
 ## What is on the site
--**List page:** all digital lobbyists, sorted by declared lobbying spending (descending)
--**Detail page:** one page per organisation
--**Search and filters:** full-text search, plus country and category filters
+- **List page:** all digital lobbyists, sorted by declared lobbying spending (descending)
+- **Detail page:** one page per organisation
+- **Search and filters:** full-text search, plus country and category filters
 
 ## Data source
 EU Transparency Register, https://transparency-register.europa.eu, open data XML export (30 June 2026)
@@ -29,8 +29,8 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 
 
 ## Some notes on the data
--only companies, trade associations and unions declare their lobbying costs; **NGOs, think tanks and academics** report their total budget, and consultancies their revenue, so their cost columns are empty.
--costs refer to each organisation's **last closed financial year** (mostly 2024-2025).
+- only companies, trade associations and unions declare their lobbying costs; **NGOs, think tanks and academics** report their total budget, and consultancies their revenue, so their cost columns are empty.
+- costs refer to each organisation's **last closed financial year** (mostly 2024-2025).
 - **lobbying_staff_fte:** staff time spent on influencing EU policy, in full-time equivalents, as reported by each organisation (1.0 = one person full time; 0.5 = one person half time).
 - **lobbying_costs_min / lobbying_costs_max:** the yearly lobbying-cost range each organisation declared, in euros. The top range ("€10 million or more") has no maximum, so the site sorts by the minimum. Otherwise the biggest spenders, like Meta, would drop to the bottom.
 - all figures are **self-reported** by the organisations.
