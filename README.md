@@ -10,6 +10,7 @@ Built with Datasette and deployed on Render.
 - **List page:** all digital lobbyists, sorted by declared lobbying spending (descending)
 - **Detail page:** one page per organisation
 - **Search and filters:** full-text search, plus country and category filters
+- **Policy areas:** a second, linked table, so you can see who lobbies on each policy area
 
 ## Data source
 EU Transparency Register, https://transparency-register.europa.eu, open data XML export (30 June 2026)
@@ -21,9 +22,13 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 4. Kept only organisations lobbying on "Digital Economy and Society" -> created tech_lobbyists.csv
 5. **CSV -> database**
 6. Used these commands in Terminal:
-   ```uv pip install --python .venv/bin/python datasette sqlite-utils pandas
+   ```
+   uv pip install --python .venv/bin/python datasette sqlite-utils pandas
    sqlite-utils insert lobbyists.db lobbyists tech_lobbyists.csv --csv --pk id
    sqlite-utils enable-fts lobbyists.db lobbyists name acronym goals policy_interests
+   sqlite-utils insert lobbyists.db policy_areas policy_areas.csv --csv
+   sqlite-utils add-foreign-key lobbyists.db policy_areas lobbyist_id lobbyists id
+   sqlite-utils create-index lobbyists.db policy_areas policy_area
    ```
 7. **Website** metadata.json and static/eu-style.css (EU format and colours)
 8. **Deploy on Render**
