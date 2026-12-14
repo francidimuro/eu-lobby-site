@@ -1,5 +1,5 @@
 # eu-lobby-site
-# Who lobbies the EU on tech?
+# Who lobbies the EU on digital policy?
 
 **Live site: https://eu-lobby-site.onrender.com**
 
