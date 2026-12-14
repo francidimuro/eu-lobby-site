@@ -3,12 +3,12 @@
 
 **Live site: https://eu-lobby-site.onrender.com**
 
-A searchable website of the **7,312 organisations** in the EU Transparency Register that say they lobby on the EU **digital policy** (data exported 30 June 2026). Every organisation has its own page, and you can search by name or filter by category and country.
+A searchable website of the **7,312 organisations** in the EU Transparency Register that say they lobby on EU **digital policy** (data exported 30 June 2026). Every organisation has its own page, and you can search by name or filter by category and country.
 
-Build with Datasette and deployed on Render.
+Built with Datasette and deployed on Render.
 
 ## What is on the site
--**List page:** all techh lobbyists, sorted by declared lobbying spending (descending)
+-**List page:** all digital lobbyists, sorted by declared lobbying spending (descending)
 -**Detail page:** one page per organisation
 -**Search and filters:** full-text search, plus country and category filters
 
