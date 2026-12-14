@@ -1,5 +1,4 @@
-# eu-lobby-site
-# Who lobbies the EU on digital policy?
+# Who lobbies the EU on digital policy?
 
 **Live site: https://eu-lobby-site.onrender.com**
 
@@ -18,12 +17,14 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 ## How I built it
 1. **XML -> CSV** (convert XML to csv.ipynb)
 2. turned each `<interestRepresentative>` into one row (17,424 organisations → `lobbyists.csv`)
-3. rounded staff numbers (the register store values like 0.800000011920929
+3. rounded staff numbers (the register stores values like 0.800000011920929
 4. kept only organisations lobbying on "Digital Economy and Society" -> created tech_lobbyists.csv
 5. **CSV -> database**
-6. used uv pip install --python .venv/bin/python datasette sqlite-utils pandas
+6. 6. used these commands in Terminal:
+   ```uv pip install --python .venv/bin/python datasette sqlite-utils pandas
    sqlite-utils insert lobbyists.db lobbyists tech_lobbyists.csv --csv --pk id
    sqlite-utils enable-fts lobbyists.db lobbyists name acronym goals policy_interests
+   ```
 7. **Website** metadata.json and static/eu-style.css (EU format and colours)
 8. **Deploy on Render**
 
