@@ -20,7 +20,7 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 3. rounded staff numbers (the register stores values like 0.800000011920929
 4. kept only organisations lobbying on "Digital Economy and Society" -> created tech_lobbyists.csv
 5. **CSV -> database**
-6. 6. used these commands in Terminal:
+6. used these commands in Terminal:
    ```uv pip install --python .venv/bin/python datasette sqlite-utils pandas
    sqlite-utils insert lobbyists.db lobbyists tech_lobbyists.csv --csv --pk id
    sqlite-utils enable-fts lobbyists.db lobbyists name acronym goals policy_interests
