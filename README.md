@@ -29,7 +29,8 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 
 
 ## Some notes on the data
-- **lobbying_staff_fte:** staff time spent on influencing EU policy, in full-time equivalents, as reported by each organisation (1.0 = one person full time; 0.5 = one person half time)
+-only companies, trade associations and unions declare their lobbying costs; **NGOs, think tanks and academics** report their total budget, and consultancies their revenue, so their cost columns are empty.
+- **lobbying_staff_fte:** staff time spent on influencing EU policy, in full-time equivalents, as reported by each organisation (1.0 = one person full time; 0.5 = one person half time).
 - **lobbying_costs_min / lobbying_costs_max:** the yearly lobbying-cost range each organisation declared, in euros. The top range ("€10 million or more") has no maximum, so the site sorts by the minimum. Otherwise the biggest spenders, like Meta, would drop to the bottom.
 - all figures are **self-reported** by the organisations.
 - some non-tech companies also tick "Digital Economy and Society" because they lobby on digital rules too.
