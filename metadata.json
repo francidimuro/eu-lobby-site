@@ -1,0 +1,19 @@
+{
+  "title": "Who lobbies the EU on tech?",
+  "description": "The 7,312 organisations that told the EU Transparency Register they lobby on digital policy (June 2026), sorted by highest lobbying spending. Search by name or filter by country and category. Click an ID to see each lobbyist's page. lobbying_staff_fte = staff time spent on influencing EU policy, in full-time equivalents, as reported by the organisation (1.0 = one person full time; 0.5 = one person half time). lobbying_costs_min / lobbying_costs_max = the yearly lobbying-cost range the organisation declared, in euros (the top range, 10 million or more, has no maximum).",
+  "source": "EU Transparency Register",
+  "source_url": "https://transparency-register.europa.eu/",
+  "extra_css_urls": ["/assets/eu-style.css"],
+  "databases": {
+    "lobbyists": {
+      "tables": {
+        "lobbyists": {
+          "title": "Tech lobbyists",
+          "label_column": "name",
+          "facets": ["category", "country"],
+          "sort_desc": "lobbying_costs_min"
+        }
+      }
+    }
+  }
+}

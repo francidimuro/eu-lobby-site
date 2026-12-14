@@ -1,0 +1,81 @@
+/* EU colours: blue #003399 and yellow #FFCC00 */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fb;
+  color: #1a1a1a;
+}
+
+/* top bar: EU blue with a yellow line underneath */
+header {
+  background: #003399;
+  border-bottom: 5px solid #FFCC00;
+}
+header a, header .crumbs {
+  color: white;
+}
+
+/* the circle of 12 stars before the home link */
+header .crumbs::before {
+  content: "★ EU ";
+  color: #FFCC00;
+  font-weight: bold;
+}
+
+/* big titles */
+h1 {
+  color: #003399;
+}
+.page-header {
+  border-left-color: #FFCC00 !important;
+}
+
+/* links */
+a {
+  color: #003399;
+}
+
+/* the main table */
+table.rows-and-columns th {
+  background: #003399;
+  color: white;
+}
+table.rows-and-columns th a {
+  color: white;
+}
+table.rows-and-columns tr:nth-child(even) td {
+  background: #eef2fa;
+}
+table.rows-and-columns tr:hover td {
+  background: #fff4cc;
+}
+
+/* filter boxes (country, category) */
+.facet-info {
+  background: white;
+  border-top: 4px solid #FFCC00;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* buttons */
+input[type=submit] {
+  background: #003399;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+input[type=submit]:hover {
+  background: #FFCC00;
+  color: #003399;
+}
+
+/* bottom bar */
+footer.ft {
+  background: #003399;
+  border-top: 5px solid #FFCC00;
+  color: white;
+}
+footer.ft a {
+  color: #FFCC00;
+}
