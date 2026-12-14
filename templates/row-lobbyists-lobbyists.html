@@ -11,10 +11,11 @@
     · registered {{ r["registration_date"] }}</p>
 
   <div class="stats">
-    <div class="stat">
+        <div class="stat">
       <span class="label">Yearly lobbying costs</span>
       <span class="number">
       {% if r["lobbying_costs_min"] and not r["lobbying_costs_max"] %}€{{ "{:,}".format(r["lobbying_costs_min"]) }} or more
+      {% elif r["lobbying_costs_max"] and not r["lobbying_costs_min"] %}less than €{{ "{:,}".format(r["lobbying_costs_max"]) }}
       {% elif r["lobbying_costs_max"] %}€{{ "{:,}".format(r["lobbying_costs_min"] or 0) }} – €{{ "{:,}".format(r["lobbying_costs_max"]) }}
       {% else %}not declared{% endif %}</span>
     </div>
@@ -28,7 +29,7 @@
   <p class="goals">{{ r["goals"] }}</p>
 
   <h2>Policy areas they lobby on</h2>
-  <p>{% for area in (r["policy_interests"] or "").split("; ") %}<span class="tag">{{ area }}</span> {% endfor %}</p>
+  <p>{% for area in (r["policy_interests"] or "").split("; ") %}<a class="tag" href="/lobbyists/policy_areas?policy_area={{ area|urlencode }}">{{ area }}</a> {% endfor %}</p>
 
   <p class="small">Register ID {{ r["id"] }} · Source: EU Transparency Register · <a href="{{ request.path }}.json">this data as JSON</a></p>
 </div>

@@ -13,6 +13,10 @@
           "label_column": "name",
           "facets": ["category", "country"],
           "sort_desc": "lobbying_costs_min"
+        },
+        "policy_areas": {
+          "title": "Policy areas",
+          "facets": ["policy_area"]
         }
       }
     }
