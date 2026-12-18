@@ -51,6 +51,14 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 - The original **XML file** is not in this repo since it is over GitHub's 100 MB limit. However, it can be found here: https://data.europa.eu/data/datasets/transparency-register?locale=en.
 
 
+## Time log:
+- **Session 1 (14 Dec, 4 hours):** Downloaded the EU transparency Register XML and explored its structure. Wrote the notebook to parse the XML with ElementTree; fixed the invisible characters that crashed the parser; turned each organization into one row; filtered to "Digital ecoomy and society".
+- **Session 1, continued (1 hour):** Built the SQLite database with sqlite-utils, ran Datasette locally, first push to GitHub, first README.
+- **Session 2 (15 Dec, 2 hours):** Wrote the notes on the data (cost ranges, self-reported figures), set up metadata (facets, sorting by lobbying costs), added custom templates and CSS, created the linked policy_areas table, deployed on Render.
+- **Session 3 (15 Dec, 1 hour):** Small fixes to the homepage template.
+- **Session 4 (18 Dec, 2 hours):** Found 1,548 website links missing https:// and fixed them; rebuilt the datavase; redeployed; tidied the repo; updated README.
+
+
 
 ## Use of AI
 I wrote the data pipeline myself (XML parsing, cleaning, filtering, splitting the policy areas, building the database). I used AI assistance for the Datasette metadata.json, the HTML templates and CSS. 
