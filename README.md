@@ -50,3 +50,7 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 - Some non-tech companies also tick "Digital Economy and Society" because they lobby on digital rules too.
 - The original **XML file** is not in this repo since it is over GitHub's 100 MB limit. However, it can be found here: https://data.europa.eu/data/datasets/transparency-register?locale=en.
 
+
+
+## Use of AI
+I wrote the data pipeline myself (XML parsing, cleaning, filtering, splitting the policy areas, building the database). I used AI assistance for the Datasette metadata.json, the HTML templates and CSS. 
