@@ -6,7 +6,7 @@
 <div class="card">
   <p class="category">{{ r["category"] }}</p>
   <h1>{{ r["name"] }}{% if r["acronym"] %} <span class="acronym">({{ r["acronym"] }})</span>{% endif %}</h1>
-  <p class="place">📍 {{ r["city"] }}, {{ r["country"] }}
+  <p class="place"> {{ r["city"] }}, {{ r["country"] }}
     {% if r["website"] %} · <a href="{{ r["website"] }}">website</a>{% endif %}
     · registered {{ r["registration_date"] }}</p>
 
