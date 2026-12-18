@@ -58,6 +58,5 @@ datasette lobbyists.db -m metadata.json --template-dir templates --static assets
 - **Session 4 (18 Dec, 2 hours):** Found 1,548 website links missing https:// and fixed them; rebuilt the datavase; redeployed; tidied the repo; updated README.
 
 
-
-## Use of AI
+## Use of AI:
 I wrote the data pipeline myself (XML parsing, cleaning, filtering, splitting the policy areas, building the database). I used AI assistance for the Datasette metadata.json, the HTML templates and CSS. 
