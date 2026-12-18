@@ -37,8 +37,8 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
  ```
 10. **Deploy on Render:** pushed the repo (with `lobbyists.db` and `requirements.txt`) to GitHub, connected it on Render as a Web Service, and set this Start Command:
 ```
-    datasette lobbyists.db -m metadata.json --template-dir templates --static assets:static --host 0.0.0.0 --port $PORT
-    ```
+datasette lobbyists.db -m metadata.json --template-dir templates --static assets:static --host 0.0.0.0 --port $PORT
+```
 
 ## Some notes on the data
 - Only companies, trade associations and unions declare their lobbying costs; **NGOs, think tanks and academics** report their total budget, and consultancies their revenue, so their cost columns are empty.
