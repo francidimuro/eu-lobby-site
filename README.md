@@ -17,16 +17,16 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 
 ## How I built it
 1. **XML -> CSV** (convert XML to csv.ipynb)
-2. Turned each `<interestRepresentative>` into one row (17,424 organisations → `lobbyists.csv`)
+2. Turned each `<interestRepresentative>` into one row (17,424 organisations → `csv/lobbyists.csv`)
 3. Rounded staff numbers (the register stores values like 0.800000011920929
-4. Kept only organisations lobbying on "Digital Economy and Society" -> created tech_lobbyists.csv
+4. Kept only organisations lobbying on "Digital Economy and Society" -> created csv/tech_lobbyists.csv
 5. **CSV -> database**
 6. Used these commands in Terminal:
    ```
    uv pip install --python .venv/bin/python datasette sqlite-utils pandas
-   sqlite-utils insert lobbyists.db lobbyists tech_lobbyists.csv --csv --pk id
+   sqlite-utils insert lobbyists.db lobbyists csv/tech_lobbyists.csv --csv --pk id
    sqlite-utils enable-fts lobbyists.db lobbyists name acronym goals policy_interests
-   sqlite-utils insert lobbyists.db policy_areas policy_areas.csv --csv
+   sqlite-utils insert lobbyists.db policy_areas csv/policy_areas.csv --csv
    sqlite-utils add-foreign-key lobbyists.db policy_areas lobbyist_id lobbyists id
    sqlite-utils create-index lobbyists.db policy_areas policy_area
    ```
