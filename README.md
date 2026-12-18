@@ -30,8 +30,15 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
    sqlite-utils add-foreign-key lobbyists.db policy_areas lobbyist_id lobbyists id
    sqlite-utils create-index lobbyists.db policy_areas policy_area
    ```
-7. **Website** metadata.json and static/eu-style.css (EU format and colours)
-8. **Deploy on Render**
+7. **Website** `metadata.json` (titles, facets, and sorting), `templates` (custom homepage and organisation page) and and `static/eu-style.css` (EU format and colours)
+8. **Test locally:**
+ ```
+.venv/bin/datasette lobbyists,db -m metadata.json --template-dir templates --static assets:static
+ ```
+10. **Deploy on Render:** pushed the repo (with `lobbyists.db` and `requirements.txt`) to GitHub, connected it on Render as a Web Service, and set this Start Command:
+```
+    datasette lobbyists.db -m metadata.json --template-dir templates --static assets:static 
+    ```
 
 
 ## Some notes on the data
