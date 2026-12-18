@@ -30,16 +30,15 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
    sqlite-utils add-foreign-key lobbyists.db policy_areas lobbyist_id lobbyists id
    sqlite-utils create-index lobbyists.db policy_areas policy_area
    ```
-7. **Website** `metadata.json` (titles, facets, and sorting), `templates` (custom homepage and organisation page) and and `static/eu-style.css` (EU format and colours)
+7. **Website** `metadata.json` (titles, facets, and sorting), `templates` (custom homepage and organisation page) and  `static/eu-style.css` (EU format and colours)
 8. **Test locally:**
  ```
 .venv/bin/datasette lobbyists,db -m metadata.json --template-dir templates --static assets:static
  ```
 10. **Deploy on Render:** pushed the repo (with `lobbyists.db` and `requirements.txt`) to GitHub, connected it on Render as a Web Service, and set this Start Command:
 ```
-    datasette lobbyists.db -m metadata.json --template-dir templates --static assets:static 
+    datasette lobbyists.db -m metadata.json --template-dir templates --static assets:static --host 0.0.0.0 --port $PORT
     ```
-
 
 ## Some notes on the data
 - Only companies, trade associations and unions declare their lobbying costs; **NGOs, think tanks and academics** report their total budget, and consultancies their revenue, so their cost columns are empty.
@@ -53,7 +52,7 @@ EU Transparency Register, https://transparency-register.europa.eu, open data XML
 
 ## Time log:
 - **Session 1 (14 Dec, 4 hours):** Downloaded the EU transparency Register XML and explored its structure. Wrote the notebook to parse the XML with ElementTree; fixed the invisible characters that crashed the parser; turned each organization into one row; filtered to "Digital ecoomy and society".
-- **Session 1, continued (1 hour):** Built the SQLite database with sqlite-utils, ran Datasette locally, first push to GitHub, first README.
+- **Session 1, continued (1 hour):** Built the SQLite database with sqlite-utils, ran Datasette locally, first push to GitHub.
 - **Session 2 (15 Dec, 2 hours):** Wrote the notes on the data (cost ranges, self-reported figures), set up metadata (facets, sorting by lobbying costs), added custom templates and CSS, created the linked policy_areas table, deployed on Render.
 - **Session 3 (15 Dec, 1 hour):** Small fixes to the homepage template.
 - **Session 4 (18 Dec, 2 hours):** Found 1,548 website links missing https:// and fixed them; rebuilt the datavase; redeployed; tidied the repo; updated README.
